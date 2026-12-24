@@ -1,9 +1,9 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
-    # Updated together so the projects in the solution stay on matching versions.
+    # Updated together so versions match. Carlson.Security.API is left out because
+    # Dependabot crashes on its nested Web.config; its security alerts still work.
     directories:
-      - "/Carlson.Security.API"
       - "/Carlson.Security.Tests"
       - "/Carlson.Security.WebUI"
     schedule:
