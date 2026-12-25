@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the Visual Studio tools
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $msbuild = & $vswhere -latest -products * -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          $vstest = & $vswhere -latest -products * -find '**\TestPlatform\vstest.console.exe' | Select-Object -First 1
+          if (-not $msbuild -or -not $vstest) { throw 'MSBuild or the test runner is missing' }
+          "MSBUILD=$msbuild" >> $env:GITHUB_ENV
+          "VSTEST=$vstest" >> $env:GITHUB_ENV
+      - name: Install the packages
+        run: nuget restore Carlson.sln -NonInteractive
+      - name: Build
+        run: '& $env:MSBUILD Carlson.sln /m /nologo /verbosity:minimal /p:Configuration=Release "/p:Platform=Any CPU"'
+      - name: Run the tests
+        run: |
+          $tests = Get-ChildItem Carlson.Security.Tests\bin -Recurse -Filter Carlson.Security.Tests.dll | Select-Object -First 1
+          & $env:VSTEST $tests.FullName | Tee-Object -Variable output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not ($output -match 'Passed')) { throw 'No tests ran' }
