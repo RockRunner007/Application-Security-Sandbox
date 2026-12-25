@@ -7,13 +7,8 @@ Public Module BundleConfig
     bundles.Add(New ScriptBundle("~/bundles/jquery").Include(
                "~/Scripts/jquery-{version}.js"))
 
-    ' Use the development version of Modernizr to develop with and learn from. Then, when you're
-    ' ready for production, use the build tool at https://modernizr.com to pick only the tests you need.
-    bundles.Add(New ScriptBundle("~/bundles/modernizr").Include(
-                "~/Scripts/modernizr-*"))
-
-    bundles.Add(New ScriptBundle("~/bundles/bootstrap").Include(
-                "~/Scripts/bootstrap.js"))
+    bundles.Add(New ScriptBundle("~/bundles/navbar").Include(
+                "~/Scripts/navbar.js"))
 
     bundles.Add(New StyleBundle("~/Content/css").Include(
                 "~/Content/bootstrap.css",
