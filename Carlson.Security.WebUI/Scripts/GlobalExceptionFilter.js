@@ -3,10 +3,10 @@
         $.ajax({
             url: "/Api/ExceptionFilter/",
             success: function (result) {
-                $("#error-results").html(result);
+                $("#error-results").text(result);
             },
             error: function(result) {
-                $("#error-results").html(result.responseText);
+                $("#error-results").text(result.responseText);
             }
         });
     });
