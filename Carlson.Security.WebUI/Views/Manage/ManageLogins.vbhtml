@@ -21,6 +21,12 @@ End Code
         If Model.CurrentLogins.Count > 0  Then
             @<h4>Registered Logins</h4>
             @<table class="table">
+                <thead class="sr-only">
+                    <tr>
+                        <th scope="col">Login</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
                 <tbody>
                     @For Each account As UserLoginInfo In Model.CurrentLogins
                         @<tr>
