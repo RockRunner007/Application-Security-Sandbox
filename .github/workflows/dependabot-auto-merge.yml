@@ -1,6 +1,6 @@
 name: Dependabot auto-merge
 
-# Merges small updates from Dependabot once the Azure build passes.
+# Merges small updates from Dependabot once the required tests pass.
 # Dependabot lists the size of every update in its commit message. Major versions
 # and GitHub Actions updates still need a person.
 on: pull_request
